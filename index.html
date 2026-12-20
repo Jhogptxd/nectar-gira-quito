@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Néctar: Reencuentro en Quito · Entradas (proyecto académico)</title>
+  <meta name="description" content="Proyecto académico de la UDLA: flujo de compra de entradas para la gira ficticia Néctar: Reencuentro en Quito. No es el sitio oficial de la banda.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@700;800&family=Lobster&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="saltar" href="#principal">Saltar al contenido</a>
+
+  <header class="encabezado">
+    <div class="encabezado__in">
+      <a class="marca" href="./" aria-label="Néctar, Reencuentro en Quito. Ir al inicio">
+        <span class="marca__logo">Néctar</span>
+        <span class="marca__sub">Reencuentro en Quito</span>
+      </a>
+      <nav class="nav" aria-label="Secciones del sitio">
+        <span class="nav__item nav__item--activo">La gira</span>
+        <span class="nav__item" title="Disponible en el prototipo de Figma">Discografía</span>
+        <span class="nav__item" title="Disponible en el prototipo de Figma">Tienda</span>
+        <span class="nav__item" title="Disponible en el prototipo de Figma">Club de fans</span>
+      </nav>
+    </div>
+  </header>
+
+  <div id="reserva" class="reserva" hidden>
+    <div class="reserva__in">
+      <span class="reserva__tiempo"><span class="reserva__reloj" aria-hidden="true"></span><span id="tiempo">08:00</span> para terminar</span>
+      <span id="disponibles" class="reserva__disp">402 entradas disponibles</span>
+    </div>
+    <p id="aviso-tiempo" class="solo-lector" aria-live="polite"></p>
+  </div>
+
+  <main id="principal" class="principal" tabindex="-1">
+    <div id="vista"></div>
+  </main>
+
+  <footer class="pie">
+    Proyecto académico · Interacción Humano Computadora · UDLA · No es el sitio oficial de la banda
+  </footer>
+
+  <div id="dialogo" class="dialogo" hidden>
+    <div class="dialogo__caja" role="dialog" aria-modal="true" aria-labelledby="dialogo-titulo" tabindex="-1"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+// Ilustraciones originales para el sitio de Néctar (proyecto académico). Una sola fuente para Figma y para el sitio.
+(function (root) {
+  const N='#160B24',CI='#2A1340',MO='#3A1B5C',MA='#C2125F',RO='#FDE7F0',MI='#FFB81C',NA='#E8590C',CR='#FFF8EC',VI='#6B3FA0';
+  let seed=1; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}; const srand=s=>{seed=s;};
+  const f1=n=>Math.round(n*10)/10;
+  const svg=(w,h,b,d='')=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${d}</defs>${b}</svg>`;
+  const lg=(id,c1,c2,x2=0,y2=1,o1=1,o2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${c1}" stop-opacity="${o1}"/><stop offset="1" stop-color="${c2}" stop-opacity="${o2}"/></linearGradient>`;
+  const studio=id=>[lg(id,RO,CR),`<rect width="400" height="400" fill="url(#${id})"/>`];
+  const sombra=(cx,cy,rx,ry=12)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${N}" opacity=".14"/>`;
+  const txt=(x,y,s,size,fill,fam,w='400',ls=0)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${fam}" font-size="${size}" font-weight="${w}" letter-spacing="${ls}" fill="${fill}">${s}</text>`;
+  const persona=(x,y,s=1,c='#0B0614',brazo=null)=>{let p=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(9*s)}" fill="${c}"/><path d="M${f1(x-21*s)} ${f1(y+44*s)} Q${f1(x-20*s)} ${f1(y+12*s)} ${f1(x)} ${f1(y+12*s)} Q${f1(x+20*s)} ${f1(y+12*s)} ${f1(x+21*s)} ${f1(y+44*s)}Z" fill="${c}"/>`;
+    if(brazo)p+=`<path d="M${f1(x+12*s)} ${f1(y+18*s)} L${f1(x+brazo[0]*s)} ${f1(y+brazo[1]*s)}" stroke="${c}" stroke-width="${f1(6*s)}" stroke-linecap="round"/>`;return p;};
+  const A={};
+  A.camiseta=(t=true)=>{let [d,b]=studio('bgt');d+=lg('tee','#241736',N,1,0);b+=sombra(200,350,125);
+    b+=`<path d="M150 78 L116 87 L60 120 L84 174 L116 160 L116 338 Q200 347 284 338 L284 160 L316 174 L340 120 L284 87 L250 78 Q200 110 150 78Z" fill="url(#tee)"/><path d="M150 78 Q200 110 250 78 L243 76 Q200 98 157 76Z" fill="#3A2A4E"/>`;
+    b+=`<path d="M116 160 L84 174 L80 165 L112 151Z" fill="#000" opacity=".25"/><path d="M284 160 L316 174 L320 165 L288 151Z" fill="#000" opacity=".25"/><path d="M124 170 Q142 250 124 332" stroke="#fff" stroke-opacity=".06" stroke-width="10" fill="none"/><path d="M270 180 Q256 260 274 334" stroke="#000" stroke-opacity=".2" stroke-width="12" fill="none"/>`;
+    if(t)b+=txt(200,196,'Néctar',46,MI,'Lobster')+txt(200,218,'REENCUENTRO EN QUITO',9,CR,'Atkinson Hyperlegible','700',1)+txt(200,236,'13 · 03 · 27',9,RO,'Atkinson Hyperlegible');return svg(400,400,b,d);};
+  A.gorra=()=>{let [d,b]=studio('bgg');d+=lg('cap',VI,CI,1,1);b+=sombra(200,318,120,12);
+    b+=`<path d="M108 252 Q104 128 200 118 Q296 128 292 252Z" fill="url(#cap)"/><path d="M200 118 Q186 186 192 252" stroke="${CI}" stroke-width="2" fill="none" opacity=".7"/><path d="M200 118 Q214 186 208 252" stroke="${CI}" stroke-width="2" fill="none" opacity=".7"/><path d="M150 128 Q124 186 128 252" stroke="#fff" stroke-opacity=".08" stroke-width="12" fill="none"/><circle cx="200" cy="121" r="7" fill="${MO}"/>`;
+    b+=`<path d="M106 246 Q200 230 294 246 Q306 292 200 302 Q94 292 106 246Z" fill="${CI}"/><path d="M106 246 Q200 230 294 246 Q290 258 200 252 Q110 258 106 246Z" fill="#000" opacity=".4"/><path d="M140 284 Q200 294 260 284" stroke="#fff" stroke-opacity=".12" stroke-width="3" fill="none"/>`;
+    b+=`<circle cx="200" cy="194" r="31" fill="none" stroke="${MI}" stroke-width="3"/><circle cx="200" cy="194" r="25" fill="none" stroke="${MI}" stroke-width="1" stroke-dasharray="2 3"/><path d="M187 210 L187 178 L193 178 L208 199 L208 178 L214 178 L214 210 L208 210 L193 189 L193 210Z" fill="${MI}"/>`;return svg(400,400,b,d);};
+  A.taza=(t=true)=>{let [d,b]=studio('bgm');d+=lg('mug','#FFFFFF','#E9DCE8',1,0);b+=sombra(200,316,110);
+    b+=`<path d="M270 172 Q326 172 324 214 Q322 256 270 256" stroke="#EFE3EE" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M130 132 L130 290 Q130 308 148 308 L252 308 Q270 308 270 290 L270 132Z" fill="url(#mug)"/><rect x="130" y="196" width="140" height="48" fill="${MA}"/><rect x="130" y="244" width="140" height="6" fill="${MI}"/><ellipse cx="200" cy="132" rx="70" ry="14" fill="#F6EEF5"/><ellipse cx="200" cy="133" rx="61" ry="9" fill="${CI}"/><path d="M150 140 L150 290" stroke="#fff" stroke-width="8" stroke-opacity=".7"/>`;
+    if(t)b+=txt(200,219,'Néctar',22,MI,'Lobster')+txt(200,236,'13 · 03 · 27 · QUITO',7,CR,'Atkinson Hyperlegible','700',.5);return svg(400,400,b,d);};
+  A.poster=(t=true)=>{const d=lg('wall',CR,RO)+lg('pst',CI,N)+lg('beam',MI,MI,0,1,.45,0)+'<clipPath id="pc"><rect x="95" y="60" width="210" height="290"/></clipPath>';
+    let g=`<rect x="101" y="68" width="210" height="290" fill="${N}" opacity=".18"/><rect x="95" y="60" width="210" height="290" fill="url(#pst)"/><g clip-path="url(#pc)">`;
+    [150,124,98,72].forEach((r,i)=>{g+=`<path d="M${200-r} 330 A${r} ${f1(r*.42)} 0 0 1 ${200+r} 330" stroke="${[VI,MO,MA,MA][i]}" stroke-width="9" fill="none" opacity="${f1(.55+.12*i)}"/>`;});
+    [[150,112],[185,172],[215,228],[250,288]].forEach(([a,c])=>{g+=`<polygon points="${a-8},300 ${a+8},300 ${c+26},92 ${c-26},92" fill="url(#beam)"/>`;});
+    g+=`</g><rect x="150" y="298" width="100" height="8" rx="2" fill="${MI}"/><circle cx="200" cy="150" r="30" fill="${MI}" opacity=".95"/>`;
+    if(t)g+=txt(200,112,'Néctar',40,RO,'Lobster')+txt(200,206,'REENCUENTRO',13,CR,'Baloo 2','800',3)+txt(200,224,'13.03.27 · COLISEO RUMIÑAHUI',8,MI,'Atkinson Hyperlegible','700',1);
+    return svg(400,400,`<rect width="400" height="400" fill="url(#wall)"/><g transform="rotate(-3 200 205)">${g}<rect x="96" y="52" width="40" height="14" fill="${RO}" opacity=".85" transform="rotate(-18 116 59)"/><rect x="264" y="52" width="40" height="14" fill="${RO}" opacity=".85" transform="rotate(16 284 59)"/></g>`,d);};
+  const anillos=(cx,cy,l,base)=>l.map(([r,c],i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${c}" stroke-width="${base-i*2}" opacity="${f1(.9-i*.08)}"/>`).join('');
+  A.portada_embriagame=()=>svg(400,400,`<rect width="400" height="400" fill="url(#p1)"/>`+anillos(200,210,[[160,MA],[130,MI],[100,NA],[70,MA],[40,MI]],16)+`<circle cx="200" cy="210" r="10" fill="${CR}"/>`,lg('p1',CI,N));
+  A.portada_reyes=()=>{let b=`<rect width="400" height="400" fill="url(#p2)"/>`;for(let i=0;i<6;i++)b+=`<rect x="0" y="${290+i*18}" width="400" height="7" fill="${MA}" opacity="${f1(.75-i*.11)}"/>`;
+    b+=`<path d="M80 250 L80 166 L132 208 L170 132 L200 196 L230 132 L268 208 L320 166 L320 250Z" fill="${MI}"/><rect x="80" y="236" width="240" height="18" fill="${MA}"/>`+[[80,160],[170,126],[230,126],[320,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${RO}"/>`).join('');return svg(400,400,b,lg('p2',MO,N));};
+  A.portada_internacional=()=>svg(400,400,`<rect width="400" height="400" fill="url(#p3)"/><circle cx="200" cy="200" r="118" fill="none" stroke="${CR}" stroke-width="6"/>`+[40,80].map(rx=>`<ellipse cx="200" cy="200" rx="${rx}" ry="118" fill="none" stroke="${CR}" stroke-width="3" opacity=".8"/>`).join('')+[[140,98],[200,118],[260,98]].map(([y,h])=>`<line x1="${200-h}" y1="${y}" x2="${200+h}" y2="${y}" stroke="${CR}" stroke-width="3" opacity=".8"/>`).join('')+`<ellipse cx="200" cy="200" rx="170" ry="46" fill="none" stroke="${MI}" stroke-width="5" transform="rotate(-20 200 200)"/><circle cx="352" cy="146" r="10" fill="${MI}"/>`,lg('p3',NA,MA,1,1));
+  A.portada_carinosa=()=>{let b=`<rect width="400" height="400" fill="${RO}"/>`;for(let i=0;i<8;i++)b+=`<ellipse cx="200" cy="130" rx="34" ry="72" fill="${MA}" opacity=".78" transform="rotate(${i*45} 200 200)"/>`;return svg(400,400,b+`<circle cx="200" cy="200" r="42" fill="${MI}"/><circle cx="200" cy="200" r="18" fill="${NA}"/>`);};
+  A.portada_envivo=()=>{let b=`<rect width="400" height="400" fill="${N}"/>`;[[60,'bv'],[130,'bm'],[200,'bv'],[270,'bm'],[340,'bv']].forEach(([x,g])=>{b+=`<polygon points="194,40 206,40 ${x+40},330 ${x-40},330" fill="url(#${g})"/>`;});
+    b+=`<circle cx="200" cy="56" r="26" fill="${VI}"/>`;for(let k=0;k<7;k++)b+=`<line x1="${f1(174+k*8.7)}" y1="34" x2="${f1(174+k*8.7)}" y2="78" stroke="${N}" stroke-width="1.2"/>`;b+=`<line x1="174" y1="56" x2="226" y2="56" stroke="${N}" stroke-width="1.2"/>`;
+    srand(3);for(let r=0;r<3;r++)for(let i=0;i<14;i++)b+=`<circle cx="${14+i*29+(r%2)*14}" cy="${330+r*24}" r="${f1(11+rnd()*3)}" fill="${r<2?CI:MO}"/>`;return svg(400,400,b,lg('bm',MI,MI,0,1,.4,0)+lg('bv',MA,MA,0,1,.45,0));};
+  A.portada_amor=()=>svg(400,400,`<rect width="400" height="400" fill="${N}"/><polygon points="0,0 400,0 0,400" fill="${MA}"/><circle cx="170" cy="200" r="78" fill="none" stroke="${CR}" stroke-width="8"/><circle cx="232" cy="200" r="78" fill="none" stroke="${MI}" stroke-width="8"/>`);
+  A.portada_compilado=()=>svg(400,400,`<rect width="400" height="400" fill="url(#p7)"/>`+anillos(200,236,[[150,MA],[118,NA],[86,MA]],14)+`<path d="M140 120 L140 76 L168 98 L186 58 L200 92 L214 58 L232 98 L260 76 L260 120Z" fill="${MI}"/><circle cx="200" cy="236" r="12" fill="${CR}"/>`,lg('p7',CI,N));
+  A.escenario=()=>{const d=lg('sky',N,CI)+lg('b1',MI,MI,0,1,.35,0)+lg('b2',MA,MA,0,1,.4,0);let b=`<rect width="400" height="240" fill="url(#sky)"/><rect x="40" y="22" width="320" height="5" fill="${MO}"/>`;
+    [[70,'b2',110],[140,'b1',150],[200,'b2',200],[260,'b1',250],[330,'b2',290]].forEach(([x,g,t])=>{b+=`<polygon points="${x-5},26 ${x+5},26 ${t+38},176 ${t-38},176" fill="url(#${g})"/><circle cx="${x}" cy="27" r="5" fill="${MI}"/>`;});
+    b+=`<rect x="20" y="172" width="360" height="12" fill="${MO}"/><rect x="20" y="184" width="360" height="56" fill="${N}"/><rect x="168" y="150" width="64" height="22" rx="3" fill="#0B0614"/>`;
+    b+=persona(200,108,1.05,'#0B0614',[28,-2])+`<line x1="232" y1="104" x2="232" y2="172" stroke="#0B0614" stroke-width="2.5"/>`;
+    b+=persona(120,116)+`<ellipse cx="124" cy="142" rx="16" ry="7" fill="#0B0614" transform="rotate(-20 124 142)"/><line x1="134" y1="138" x2="160" y2="126" stroke="#0B0614" stroke-width="3"/>`;
+    b+=persona(282,116)+`<ellipse cx="278" cy="142" rx="16" ry="7" fill="#0B0614" transform="rotate(20 278 142)"/><line x1="268" y1="138" x2="244" y2="126" stroke="#0B0614" stroke-width="3"/>`;
+    b+=persona(338,122,.9)+`<rect x="318" y="150" width="46" height="8" fill="#0B0614"/><line x1="324" y1="158" x2="324" y2="172" stroke="#0B0614" stroke-width="2"/><line x1="358" y1="158" x2="358" y2="172" stroke="#0B0614" stroke-width="2"/>`;
+    srand(7);for(let i=0;i<13;i++){const x=14+i*31+(rnd()*8-4),y=214+(rnd()*8-4),up=rnd()<.45;b+=persona(x,y,1.1,'#05020A',up?[rnd()<.5?-14:16,-28]:null);if(up&&rnd()<.6)b+=`<circle cx="${f1(x+17.6)}" cy="${f1(y-30)}" r="2.6" fill="${MI}"/>`;}
+    return svg(400,240,b,d);};
+  A.fans=()=>{let b=`<rect width="400" height="200" fill="url(#fs)"/><ellipse cx="200" cy="0" rx="220" ry="70" fill="${MI}" opacity=".18"/>`;srand(11);
+    for(let i=0;i<40;i++){const x=Math.round(rnd()*400),y=Math.round(6+rnd()*104),c=[MI,RO,NA,CR][Math.floor(rnd()*4)];b+=`<rect x="${x}" y="${y}" width="6" height="3" fill="${c}" opacity=".9" transform="rotate(${Math.floor(rnd()*180)} ${x} ${y})"/>`;}
+    [[124,'#4A1238',1,12,18,34],[150,'#20081A',1.25,10,2,42]].forEach(([yy,c,s,n,x0,dx])=>{for(let i=0;i<n;i++){const x=x0+i*dx+(rnd()*10-5),y=yy+(rnd()*10-5),up=rnd()<.55;b+=persona(x,y,s,c,up?[rnd()<.5?-12:18,-30]:null);if(up&&rnd()<.55)b+=`<circle cx="${f1(x+18*s)}" cy="${f1(y-30*s)}" r="${f1(2.6*s)}" fill="${MI}"/>`;}});
+    return svg(400,200,b,lg('fs',MA,CI));};
+  root.ARTE=A;
+  if (typeof module !== 'undefined') module.exports = A;
+})(typeof window !== 'undefined' ? window : globalThis);

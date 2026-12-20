@@ -122,8 +122,8 @@
     inicio() {
       return `
       <section class="inicio" aria-labelledby="t-inicio">
-        <div class="hero" role="img" aria-label="Arte de la gira Néctar: Reencuentro en Quito en morado y magenta">
-          <div><span class="hero__logo" aria-hidden="true">Néctar</span><span aria-hidden="true">Reencuentro en Quito</span></div>
+        <div class="hero">
+          <img src="img/escenario.svg" alt="Ilustración de una banda tocando en el escenario con luces moradas y magenta, y el público con las manos arriba" width="400" height="240">
         </div>
         <div class="inicio__texto">
         <p class="antetitulo">GIRA DE REENCUENTRO · UNA SOLA FECHA</p>

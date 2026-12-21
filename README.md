@@ -12,6 +12,9 @@ hecho a partir del prototipo de Figma, con lo que el prototipo no podía simular
 
 ## Cómo verlo
 
+Publicado en https://nectar-gira-quito.vercel.app/
+
+
 - Versión ganadora (lista): `index.html`
 - Versión A (mapa): `index.html?v=a` · Versión B (lista): `index.html?v=b`
 - Reserva corta para mostrar el error de tiempo agotado: `index.html?reserva=30`
